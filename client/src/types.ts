@@ -75,3 +75,47 @@ export interface SyncStatus {
   totalFiles: number;
   recentRecords: SyncRecord[];
 }
+
+export interface StatsQuery {
+  startDate?: number;
+  endDate?: number;
+  actions?: Array<'copy' | 'delete' | 'update' | 'conflict'>;
+  statuses?: Array<'success' | 'failed' | 'pending'>;
+}
+
+export interface DailyTrendItem {
+  date: string;
+  timestamp: number;
+  count: number;
+}
+
+export interface ActionDistribution {
+  copy: number;
+  delete: number;
+  update: number;
+  conflict: number;
+}
+
+export interface StatusDistribution {
+  success: number;
+  failed: number;
+  pending: number;
+}
+
+export interface HourlyHeatmapItem {
+  day: string;
+  hour: number;
+  count: number;
+}
+
+export interface SyncStats {
+  totalRecords: number;
+  dailyTrend: DailyTrendItem[];
+  actionDistribution: ActionDistribution;
+  statusDistribution: StatusDistribution;
+  hourlyHeatmap: HourlyHeatmapItem[][];
+  queryRange: {
+    startDate: number;
+    endDate: number;
+  };
+}
